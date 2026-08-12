@@ -39,14 +39,18 @@ case "${1:-}" in
     ;;
 
   oss)
+    # 需要 ossutil 2.x。先跑一次 `ossutil config` 配好 AK,或用环境变量:
+    #   export OSS_ACCESS_KEY_ID=... OSS_ACCESS_KEY_SECRET=... OSS_REGION=cn-hangzhou
     echo "→ 同步到 $OSS_BUCKET"
     command -v ossutil >/dev/null || { echo "✗ 没装 ossutil"; exit 1; }
-    # 静态资源:长缓存
-    ossutil cp -r -u "$SRC/assets/" "$OSS_BUCKET/assets/" \
-      --meta "Cache-Control:public, max-age=2592000"
+    echo "  ossutil $(ossutil version 2>&1 | head -1)"
+    # 静态资源:长缓存。先传资源再传入口页
+    ossutil sync "$SRC/assets/" "$OSS_BUCKET/assets/" \
+      --cache-control "public, max-age=2592000" -f
     # 入口页:不缓存,保证更新立刻生效
-    ossutil cp -f "$SRC/index.html" "$OSS_BUCKET/index.html" \
-      --meta "Cache-Control:no-cache, must-revalidate#Content-Type:text/html; charset=utf-8"
+    ossutil cp "$SRC/index.html" "$OSS_BUCKET/index.html" \
+      --cache-control "no-cache, must-revalidate" \
+      --content-type "text/html; charset=utf-8" -f
     echo "✓ 完成"
     echo "  注意:大陆区 OSS 的默认域名访问 HTML 会被强制下载,必须绑定已备案的自有域名。"
     ;;
