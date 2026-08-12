@@ -2,6 +2,33 @@
 
 塔罗师聚合平台的概念演示（作品集 Demo）。零依赖、零构建、纯静态。
 
+## 线上环境
+
+| | 地址 | 用途 |
+|---|---|---|
+| **主站** | https://moonsense.mimoris.cn | 阿里云 OSS，国内主力 |
+| 备用 | https://didianddoudou12138.github.io/moonsense-tarot/ | GitHub Pages，海外分享用；`github.io` 在大陆访问不稳定 |
+
+**阿里云配置**
+
+- Bucket `moonsense-web` / 华东1（杭州）`cn-hangzhou` / 公共读 / 已开静态网站托管
+- 域名 `moonsense.mimoris.cn` 已备案，CNAME 由 OSS 自动创建
+- 部署身份：RAM 子账号 `github-actions-moonsense`
+
+> ⚠️ **SSL 证书是阿里云免费证书，有效期仅 3 个月，到期需手动更换。**
+> 换发地址：https://yundun.console.aliyun.com/?p=cas
+> 换好后到 OSS 域名管理重新绑定：https://oss.console.aliyun.com/bucket/oss-cn-hangzhou/moonsense-web/configuration/domain
+
+## 怎么更新内容
+
+改 `site/index.html`（改文案只动 `<script>` 顶部的数据数组，见 `HANDOFF.md`），然后：
+
+```bash
+git add -A && git commit -m "更新文案" && git push
+```
+
+推上去就自动部署到阿里云，一般 30 秒内生效（`index.html` 设了不缓存）。GitHub Pages 同时也会更新。
+
 > **这是一个概念演示。** 页面中所有塔罗师、评价、商品、价格与支付流程均为虚构，
 > 产品定位为情绪陪伴与自我探索工具，不构成任何决策建议。
 
