@@ -13,7 +13,7 @@
 
 - Bucket `moonsense-web` / 华东1（杭州）`cn-hangzhou` / 公共读 / 已开静态网站托管
 - 域名 `moonsense.mimoris.cn` 已备案，CNAME 由 OSS 自动创建
-- 部署身份：RAM 子账号 `github-actions-moonsense`
+- 部署身份：RAM 子账号 `github-actions-moonsense`，权限策略 `MoonsenseOssDeploy`（只能读写 `moonsense-web` 这一个 Bucket）
 
 > ⚠️ **SSL 证书是阿里云免费证书，有效期仅 3 个月，到期需手动更换。**
 > 换发地址：https://yundun.console.aliyun.com/?p=cas
