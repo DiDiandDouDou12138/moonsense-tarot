@@ -86,17 +86,31 @@ python3 -m http.server 8777 --directory site
 所有颜色、字体、圆角、阴影都收在 `<style>` 开头的 `:root` 里。**改配色优先改这里的变量，别在具体规则里写死颜色**，否则改一处漏十处。
 
 ```css
---ink #3b3350        正文        --ink-soft #6f6789   次要文字
---violet #7c6baf     主色        --violet-deep #5a4b8f 主色深
---rose #e8a6b8       强调（价格、CTA）
---gold #c9a86a       点缀（eyebrow、星级、认证徽章）
---mist #f7f4fb       页面底色    --card #fff          卡片底
---line #e6e0f0       描边
+--ink #2e2647        正文        --ink-soft #6b6289   次要文字
+--violet #8b7be8     主色        --violet-deep #5b4bc4 主色深
+--rose #f2809b       强调色块     --coral #f2643c      撞色
+--gold #ffce3d       点缀色块     --mint #7bcfae       辅助
+--cobalt #4a5ad9     深色块
+--mist #fbf6ef       页面底(奶油) --card #fffdfa       卡片底
+--line #ebe3f5       描边        --lilac #f3edfd      浅紫底(tag/chip)
+--gold-ink #8a6a10   浅底上的金色「文字」
+--price #c9316b      价格数字
 --serif  Noto Serif SC   标题、价格、数字
 --sans   Nunito + PingFang SC   正文
 --radius 18px
---shadow 0 10px 30px rgba(90,75,143,.10)
+--shadow 0 10px 30px rgba(91,75,196,.12)   普通卡片投影
+--glow   0 0 0 2px #fff, 0 10px 28px rgba(91,75,196,.20)   白描边+投影
+--sky    三层 radial-gradient，紫→粉→黄，用于深色画面区
+--grain  feTurbulence 内联 data URI，颗粒质感
 ```
+
+⚠️ **色块色 ≠ 文字色。** `--gold`（1.38:1）和 `--rose`（2.48:1）直接当小字颜色对比度不达标，
+文字请用 `--gold-ink` / `--price`；金底上的文字用 `#5a4300`，星级字符用 `#9c6b00`。
+
+**质感工具类**：`.grain`（颗粒，必须配 `isolation:isolate`）、`.twinkle`（星芒，浅底上要加 `.warm` 用金色，白色会隐形）。
+
+> 这套配色是 2026-08「星尘静物」改版引入的。改版**尚未完成**（还剩四个页面和插画槽位），
+> 进行中的完整状态、待办和约束见 [`HANDOFF-UI改版-进行中.md`](HANDOFF-UI改版-进行中.md)。
 
 **已有组件类，加新组件请复用，别另起一套**：
 `.card-box`（通用卡片）、`.btn-primary` / `.btn-ghost` / `.btn-pay`、`.chip`、`.tag`、`.eyebrow`

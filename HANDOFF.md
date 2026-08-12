@@ -71,15 +71,20 @@ DOMAIN_PRODUCT // 牌面主题 → 推荐商品的映射(转化链路的关键)
 ### 设计规范(改样式前先读)
 CSS 变量集中在 `:root`,**不要写死颜色**:
 ```
---ink #3b3350 / --ink-soft #6f6789        正文 / 次要文字
---violet #7c6baf / --violet-deep #5a4b8f  主色
---rose #e8a6b8   强调(价格、CTA)
---gold #c9a86a   点缀(eyebrow、星级、认证徽章)
---mist #f7f4fb   页面底色    --card #fff    --line #e6e0f0
+--ink #2e2647 / --ink-soft #6b6289        正文 / 次要文字
+--violet #8b7be8 / --violet-deep #5b4bc4  主色
+--rose #f2809b / --coral #f2643c / --gold #ffce3d / --mint #7bcfae   强调与点缀「色块」
+--gold-ink #8a6a10   浅底上的金色「文字」   --price #c9316b   价格数字
+--mist #fbf6ef   页面底(奶油)   --card #fffdfa   --line #ebe3f5   --lilac #f3edfd
 --serif Noto Serif SC(标题)  --sans Nunito+PingFang(正文)
---radius 18px    --shadow 0 10px 30px rgba(90,75,143,.10)
+--radius 18px    --shadow(普通投影)  --glow(白描边+投影)  --sky(渐变)  --grain(颗粒)
 ```
-组件类:`.card-box`(通用卡片)、`.btn-primary / .btn-ghost / .btn-pay`、`.chip`、`.tag`、`.eyebrow`。新组件请复用这些类,不要另起一套。
+⚠️ **色块色不能直接当小字颜色**:`--gold` 1.38:1、`--rose` 2.48:1 都不达标,文字请用 `--gold-ink` / `--price`。
+
+组件类:`.card-box`(通用卡片)、`.btn-primary / .btn-ghost / .btn-pay / .btn-cream / .btn-outline-light`、`.chip`、`.tag`、`.eyebrow`;质感工具类 `.grain`、`.twinkle`。新组件请复用这些类,不要另起一套。
+
+> 这套配色来自 2026-08「星尘静物」改版,**改版尚未完成**(还剩塔罗师/主页/好物间/购物袋四页和插画槽位)。
+> 详见 [`HANDOFF-UI改版-进行中.md`](HANDOFF-UI改版-进行中.md)。
 
 ---
 
