@@ -12,12 +12,12 @@
 | 项 | 值 |
 |---|---|
 | 任务 | 根据用户提供的灵感图，**重新设计整站视觉** |
-| 分支 | **`ui-redesign-v2`** —— 从 `main` 开的干净起点，代码是现行线上版本 |
+| 分支 | **自己开一个**，从 `main` 出发（见第 3 节）。`main` 就是现行线上版本，代码是干净的 |
 | 改哪个文件 | **`site/index.html`**（单文件，845 行，HTML+CSS+JS 全内联） |
 | 线上 | `https://moonsense.mimoris.cn` —— **推这个分支不会影响它** |
 | 终点 | 用户满意 → **用户明确说「合并」** → 合进 `main` → 自动部署 |
 
-**推 `ui-redesign-v2` 不会上线。** 部署流水线只认 `push` 到 `main`（`.github/workflows/deploy-oss.yml` 的 `branches: [main]`）。
+**推你自己的分支不会上线。** 两条部署流水线都只认 `push` 到 `main`，且只在 `site/**` 有改动时触发（见 `.github/workflows/deploy-*.yml` 的 `branches` 与 `paths`）。
 
 ---
 
@@ -51,7 +51,7 @@
 
 ### 1-C 有一版探索过的方案，可以看，但**不必遵守**
 
-之前有一版叫「星尘静物」的改版做到一半（首页 + 抽牌页），停在 [PR #1](https://github.com/DiDiandDouDou12138/moonsense-tarot/pull/1)（草稿状态，未合并）。
+之前有一版叫「星尘静物」的改版做到一半（首页 + 抽牌页），停在 [PR #1](https://github.com/DiDiandDouDou12138/moonsense-tarot/pull/1)（**已关闭，未合并**），代码保留在 `ui-redesign` 分支上作探索记录。
 
 **用户明确表示不按那条路继续做。** 你不需要读它，更不要照抄。列在这里只是因为里面有两条**跟设计方向无关的经验**可能对你有用：
 
@@ -87,9 +87,13 @@
 
 ### 先跑起来
 
+**先开一个自己的分支,别直接在 `main` 上改**：
+
 ```bash
-git checkout ui-redesign-v2
+git checkout main && git pull && git checkout -b ui-v2
 ```
+
+（分支名随便取，`ui-v2` 只是示例。）
 
 ```bash
 python3 -m http.server 8777 --directory site
@@ -261,7 +265,7 @@ EOF
 用户同意后：
 
 ```bash
-git checkout main && git merge ui-redesign-v2 && git push   # 这一步才上线
+git checkout main && git merge <你的分支名> && git push   # 这一步才上线
 ```
 
 推上去后 GitHub Actions 自动同步到阿里云 OSS，约 30 秒生效（`index.html` 设了 `no-cache`，用户刷新即见新版）。
@@ -294,4 +298,4 @@ curl -sI --noproxy '*' https://moonsense.mimoris.cn/index.html | grep -iE 'conte
 
 ## 9. 一句话总结
 
-在 `ui-redesign-v2` 分支上，拿用户的灵感图**从头设计**一套新视觉，只受第 1-A 节那几条技术和法律约束；先出方案给用户看，同意了再动手；改完跑第 6 节的验收清单；**最后等用户说「合并」**。
+从 `main` 开一个自己的分支，拿用户的灵感图**从头设计**一套新视觉，只受第 1-A 节那几条技术和法律约束；先出方案给用户看，同意了再动手；改完跑第 6 节的验收清单；**最后等用户说「合并」**。
