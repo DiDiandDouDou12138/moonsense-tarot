@@ -39,6 +39,8 @@ git add -A && git commit -m "更新文案" && git push
 | `site/` | **实际部署的目录**，资源已全部本地化，零外链 |
 | `muyue-tarot-demo.html` | 原始单文件版本（外链资源），保留供对照 |
 | `HANDOFF.md` | 项目交接文档 —— 产品定位、已定决策、待办、**合规红线** |
+| `HANDOFF-UI改版.md` | 改 UI 需要知道的：设计系统、硬约束、验收清单 |
+| `HANDOFF-UI重新设计.md` | **UI 重新设计任务的交接**（分支 `ui-redesign-v2`）—— 自由度边界、灵感图怎么拿、验收与合并流程 |
 | `deploy/` | Nginx 配置、手动部署脚本、部署说明 |
 | `.github/workflows/` | 自动部署到阿里云 OSS / GitHub Pages |
 
