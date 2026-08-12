@@ -132,15 +132,27 @@ CSS 变量集中在 `:root`,**不要写死颜色**:
 
 ## 7. 部署
 
-当前方式:静态单文件,拖到 Netlify Drop(app.netlify.com/drop)即可,文件需重命名为 `index.html`。
-更新方式:同一站点重新拖入新文件,链接不变。
-若将来接后端,再考虑 Vercel / 云服务器 + 备案。
+> ⚠️ **本节已于 2026-08-12 更新。项目已正式上线,不再是"拖到 Netlify"的阶段。**
+
+**线上地址:https://moonsense.mimoris.cn**(阿里云 OSS,域名已备案)
+备用:https://didianddoudou12138.github.io/moonsense-tarot/(`github.io` 大陆访问不稳,仅海外分享用)
+
+**部署产物是 `site/index.html`,不是本文档开头提到的 `muyue-tarot-demo.html`。**
+两者只差 19 行(全是资源路径:外链 → 本地),结构与逻辑完全一致。原单文件保留作对照。
+
+**更新方式:改 `site/index.html` → `git push` 到 `main`**,GitHub Actions 自动部署到阿里云,约 30 秒生效。不用碰控制台。
+
+**外链资源已全部本地化**(字体 + 18 张图都在 `site/assets/` 下)。原因见第 4 节第 5 条——`fonts.googleapis.com` 和 `commons.wikimedia.org` 在大陆访问不了,不本地化的话国内用户会看到标题退回宋体、牌面图全部降级成 emoji 占位。**流水线里有自检,再引入外链会直接中止部署。**
+
+细节见 `deploy/部署说明.md`;要改 UI 见 `HANDOFF-UI改版.md`。
 
 ---
 
 ## 8. 给 Claude Code 的上手提示
 
+- ⚠️ **动手改的是 `site/index.html`**(部署产物)。根目录的 `muyue-tarot-demo.html` 是本地化前的对照版,改它对线上没有任何影响。详见第 7 节。
 - 这是**单文件项目**,改动前先通读一遍结构:`<style>`(约 1–270 行)→ `<body>` 各 `section.view` → `<script>`(数据 → 路由 → 抽牌 → 星座 → 支付 → 塔罗师 → 购物袋)
 - 改文案 → 只动 `<script>` 顶部的数据数组;改样式 → 优先用 `:root` 变量;加页面 → 按第 3 节"视图与路由"的模式
 - 保持**零依赖**:目前没有任何 npm 包、构建步骤或框架。如果要引入框架(如迁到 React/Vite),请先确认这是产品需要而不是技术偏好——单文件的可移植性本身是这个 Demo 的优点
 - 每次改完请在浏览器实测:桌面 + 移动(窄至 375px)、抽牌连抽多次看正逆位分布、购物袋加减到 0、全局返回在各页面的行为
+- 本地预览用 `python3 -m http.server 8777 --directory site`,**不能直接双击 HTML** —— `file://` 下浏览器会因 CORS 拒绝加载本地字体,标题会退回宋体,容易误判成自己改坏了
