@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>慕月 Moonsense · 概念演示</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#3b3350;--ink-soft:#6f6789;
+  --violet:#7c6baf;--violet-deep:#5a4b8f;
+  --rose:#e8a6b8;--gold:#c9a86a;
+  --mist:#f7f4fb;--card:#ffffff;--line:#e6e0f0;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Nunito","PingFang SC","Microsoft YaHei",sans-serif;
+  --shadow:0 10px 30px rgba(90,75,143,.10);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--mist);line-height:1.7;overflow-x:hidden}
+
+/* ── 顶部导航 ── */
+header{position:sticky;top:0;z-index:50;background:rgba(247,244,251,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:14px 20px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.15rem;letter-spacing:.06em;color:var(--violet-deep);margin-right:auto;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0}
+.logo .moon{display:inline-block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 62% 38%, #fff 0 34%, var(--gold) 35% 100%);box-shadow:0 0 12px rgba(201,168,106,.5)}
+nav button{border:0;background:transparent;font-family:var(--sans);font-weight:600;font-size:.92rem;color:var(--ink-soft);padding:8px 13px;border-radius:999px;cursor:pointer;transition:.2s}
+nav button:hover{color:var(--violet-deep)}
+nav button.active{background:var(--violet);color:#fff}
+nav button:focus-visible,.btn:focus-visible,.chip:focus-visible,.zchip:focus-visible{outline:2px solid var(--violet-deep);outline-offset:2px}
+.cart-btn{position:relative}
+.cart-count{position:absolute;top:0;right:2px;background:var(--rose);color:#fff;font-size:.65rem;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;padding:0 4px}
+.demo-badge{max-width:1080px;margin:0 auto;padding:6px 20px 0;font-size:.75rem;color:var(--ink-soft)}
+.demo-badge span{background:#efeafa;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+
+/* ── 返回上一页(极简,logo下方左侧,全站统一) ── */
+.back-bar{max-width:1080px;margin:0 auto;padding:12px 20px 0;display:none}
+.back-btn{border:0;background:none;color:var(--violet-deep);font-family:var(--sans);font-weight:700;font-size:.92rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 0;transition:.2s}
+.back-btn:hover{transform:translateX(-3px);color:var(--violet)}
+
+/* ── 通用 ── */
+main{max-width:1080px;margin:0 auto;padding:20px 20px 80px}
+.view{display:none;animation:fadein .35s ease}
+.view.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:var(--serif);color:var(--ink)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.btn{border:0;cursor:pointer;font-family:var(--sans);font-weight:700;border-radius:999px;transition:.2s}
+.btn-primary{background:var(--violet);color:#fff;padding:12px 26px;font-size:.95rem;box-shadow:0 6px 18px rgba(124,107,175,.35)}
+.btn-primary:hover{background:var(--violet-deep);transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--violet-deep);border:1.5px solid var(--line);padding:11px 24px;font-size:.92rem}
+.btn-ghost:hover{border-color:var(--violet)}
+.btn-pay{background:linear-gradient(135deg,var(--rose),#d98aa2);color:#fff;padding:11px 24px;font-size:.92rem;box-shadow:0 6px 18px rgba(232,166,184,.4)}
+.btn-pay:hover{transform:translateY(-1px)}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);font-weight:600;font-size:.85rem;padding:7px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+.chip.active{background:var(--violet);border-color:var(--violet);color:#fff}
+.card-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* ── 首页 ── */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:34px 0 20px}
+.hero h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.35;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--violet-deep);border-bottom:6px solid rgba(232,166,184,.45)}
+.hero p{color:var(--ink-soft);margin-bottom:24px;max-width:34em}
+.hero-cards{position:relative;height:280px}
+.hero-cards .mini{position:absolute;width:120px;height:186px;border-radius:12px;background:linear-gradient(155deg,var(--violet) 0%,var(--violet-deep) 70%);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:2rem;transition:transform .4s}
+.hero-cards .mini::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.35);border-radius:8px}
+.hero-cards .m1{left:8%;top:38px;transform:rotate(-10deg)}
+.hero-cards .m2{left:34%;top:12px;z-index:2}
+.hero-cards .m3{left:60%;top:38px;transform:rotate(10deg)}
+.hero-cards:hover .m1{transform:rotate(-14deg) translateY(-6px)}
+.hero-cards:hover .m3{transform:rotate(14deg) translateY(-6px)}
+.section{margin-top:46px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.section-head h2{font-size:1.3rem}
+.section-head a{font-size:.85rem;color:var(--violet-deep);font-weight:700;text-decoration:none;cursor:pointer}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{padding:22px;text-align:left}
+.step .ico{font-size:1.6rem}
+.step h3{font-size:1.02rem;margin:10px 0 6px}
+.step p{font-size:.87rem;color:var(--ink-soft)}
+
+/* ── 每日占卜 ── */
+.draw-wrap{text-align:center;padding:6px 0 0}
+.draw-wrap h1{font-size:1.6rem;margin-bottom:6px}
+.draw-sub{color:var(--ink-soft);font-size:.92rem;margin-bottom:26px}
+.deck{position:relative;height:424px;margin:0 auto 22px;max-width:560px}
+.tcard{position:absolute;left:50%;top:0;width:190px;height:384px;margin-left:-95px;border-radius:14px;cursor:pointer;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+.tcard .face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.tcard .back{background:linear-gradient(160deg,#6a5a9e 0%,#4a3d7a 100%);color:#fff}
+.tcard .back .star{font-size:2.2rem;text-shadow:0 0 18px rgba(255,255,255,.7)}
+.tcard .back::after{content:"";position:absolute;inset:10px;border:1.5px solid rgba(255,255,255,.4);border-radius:9px}
+.tcard .back p{font-size:.78rem;letter-spacing:.3em;margin-top:12px;opacity:.85}
+.tcard .front{background:linear-gradient(170deg,#fffdf8 0%,#f4edff 100%);border:1px solid var(--line);transform:rotateY(180deg);padding:10px;justify-content:flex-start}
+.tcard.flipped{transform:rotateY(180deg)}
+.tcard .front .cimg{width:100%;height:294px;object-fit:contain;border-radius:8px;background:#efeafa;transition:transform .4s}
+.tcard .front .cimg.rev{transform:rotate(180deg)}
+.tcard .front .fb{display:none;width:100%;height:294px;align-items:center;justify-content:center;font-size:3rem;background:#efeafa;border-radius:8px}
+.tcard .front .cname{font-family:var(--serif);font-weight:700;font-size:1rem;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.pos-tag{font-size:.64rem;font-weight:700;padding:1px 8px;border-radius:999px}
+.pos-up{background:#e4f2e8;color:#2f7a4f}
+.pos-rev{background:#fbe9e9;color:#b0524f}
+.tcard .front .ckey{margin-top:5px;font-size:.74rem;color:var(--violet-deep);background:#efeafa;border-radius:999px;padding:2px 10px}
+.side{position:absolute;top:22px;width:170px;height:344px;border-radius:12px;background:linear-gradient(160deg,#8f81bd,#6a5a9e);opacity:.45}
+.side.l{left:calc(50% - 95px - 148px);transform:rotate(-8deg)}
+.side.r{left:calc(50% + 95px - 22px);transform:rotate(8deg)}
+
+/* ── 洗牌动画层 ── */
+.shuffle-layer{position:absolute;inset:0;pointer-events:none;z-index:5}
+.scard{position:absolute;left:50%;top:0;width:190px;height:384px;margin-left:-95px;border-radius:14px;background:linear-gradient(160deg,#6a5a9e 0%,#4a3d7a 100%);box-shadow:var(--shadow);opacity:0}
+.scard::after{content:"";position:absolute;inset:10px;border:1.5px solid rgba(255,255,255,.35);border-radius:9px}
+.shuffle-layer.go .scard{opacity:1}
+.shuffle-layer.go .s1{animation:shufL .5s ease-in-out 3}
+.shuffle-layer.go .s2{animation:shufR .5s ease-in-out 3}
+.shuffle-layer.go .s3{animation:shufL2 .5s ease-in-out .14s 3}
+.shuffle-layer.go .s4{animation:shufR2 .5s ease-in-out .14s 3}
+.shuffle-layer.go .s5{animation:shufUp .5s ease-in-out .28s 3}
+@keyframes shufL{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-138px) translateY(-10px) rotate(-13deg)}}
+@keyframes shufR{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(138px) translateY(-6px) rotate(13deg)}}
+@keyframes shufL2{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-86px) translateY(14px) rotate(-7deg)}}
+@keyframes shufR2{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(86px) translateY(10px) rotate(7deg)}}
+@keyframes shufUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px) rotate(2deg)}}
+.tcard.deal{animation:dealPop .38s ease}
+@keyframes dealPop{0%{transform:translateY(-22px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+.tcard.flipped.deal{animation:none}
+@media(prefers-reduced-motion:reduce){.shuffle-layer.go .scard,.tcard.deal{animation:none !important}}
+@media(prefers-reduced-motion:reduce){.tcard{transition:none}.view{animation:none}}
+.redraw-row{margin-bottom:26px;display:none}
+.redraw-row.show{display:block}
+.free-note{font-size:.78rem;color:var(--ink-soft);margin-top:8px}
+
+.result{max-width:680px;margin:0 auto;text-align:left;padding:26px 28px;display:none}
+.result.show{display:block;animation:fadein .4s ease}
+.result .rk{font-size:.78rem;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.result h3{font-size:1.2rem;margin:6px 0 10px}
+.result .rmain{font-size:.93rem;color:var(--ink-soft)}
+.domain-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.dbox{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fdfcff}
+.dbox .dt{font-weight:700;font-size:.85rem;color:var(--violet-deep);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.dbox p{font-size:.84rem;color:var(--ink-soft);line-height:1.65}
+.result .cta-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+
+/* ── 星座运势 ── */
+.zodiac-box{max-width:680px;margin:18px auto 0;text-align:left;padding:24px 28px;display:none}
+.zodiac-box.show{display:block;animation:fadein .4s ease}
+.zodiac-box h3{font-size:1.05rem;margin-bottom:4px}
+.zodiac-box .zsub{font-size:.8rem;color:var(--ink-soft);margin-bottom:14px}
+.zgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
+.zchip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;transition:.2s;position:relative}
+.zchip:hover{border-color:var(--violet)}
+.zchip .ze{font-size:1.2rem}
+.zchip .zn{font-size:.7rem;font-weight:700;color:var(--ink-soft)}
+.zchip.sel{background:var(--violet);border-color:var(--violet)}
+.zchip.sel .zn{color:#fff}
+.zchip .lock{position:absolute;top:-6px;right:-4px;font-size:.72rem}
+.zread{border:1px dashed var(--line);border-radius:12px;padding:16px 18px;background:#fdfcff;font-size:.88rem;color:var(--ink-soft);min-height:52px}
+.zread b{color:var(--violet-deep)}
+.zread .zfree-tag{display:inline-block;font-size:.68rem;font-weight:700;color:#fff;background:var(--gold);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+.zr-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.zr-head .zstars{color:var(--gold);letter-spacing:2px;margin-left:8px;font-size:.85rem}
+.zr-main{margin-bottom:12px;line-height:1.75}
+.zr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.zr-grid div{background:#f6f2fc;border-radius:10px;padding:10px 12px;font-size:.82rem;line-height:1.65}
+.zr-grid div b{display:block;font-size:.78rem;margin-bottom:2px}
+.zr-lucky{display:flex;flex-wrap:wrap;gap:8px}
+.zr-lucky span{font-size:.76rem;font-weight:600;color:var(--violet-deep);background:#efeafa;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+@media(max-width:560px){.zr-grid{grid-template-columns:1fr}}
+
+/* ── 塔罗师 ── */
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.reader-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reader{padding:22px;cursor:pointer;transition:.25s;position:relative}
+.reader:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(90,75,143,.16)}
+.avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff;margin-bottom:12px}
+.reader h3{font-size:1.05rem}
+.reader .rtitle{font-size:.8rem;color:var(--ink-soft);margin:2px 0 10px}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:.72rem;font-weight:700;color:var(--violet-deep);background:#efeafa;border-radius:999px;padding:2px 10px}
+.rmeta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--ink-soft)}
+.rmeta b{color:var(--ink)}
+.badge-cert{position:absolute;top:18px;right:18px;font-size:.68rem;font-weight:700;color:#fff;background:var(--gold);border-radius:999px;padding:2px 9px}
+.profile-top{display:flex;gap:22px;align-items:flex-start;padding:26px;margin-bottom:18px}
+.profile-top .avatar{width:84px;height:84px;font-size:2.2rem;flex-shrink:0}
+.profile-top h2{font-size:1.35rem}
+.stats{display:flex;gap:26px;margin:12px 0 4px}
+.stats div b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--violet-deep)}
+.stats div span{font-size:.75rem;color:var(--ink-soft)}
+.price-line{font-size:.9rem;color:var(--ink-soft)}
+.price-line b{color:var(--rose);font-size:1.2rem;font-family:var(--serif)}
+.review{padding:18px 22px;margin-bottom:12px}
+.review .rhead{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-soft);margin-bottom:6px}
+.review .stars{color:var(--gold)}
+.review p{font-size:.9rem}
+
+/* ── 商城 ── */
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{overflow:hidden;cursor:pointer;transition:.25s}
+.product:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(90,75,143,.16)}
+.pimg{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative;overflow:hidden}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pimg .pemoji{position:relative}
+.pbody{padding:16px 18px 20px}
+.pbody h3{font-size:.98rem}
+.pbody .pdesc{font-size:.8rem;color:var(--ink-soft);margin:4px 0 12px}
+.prow{display:flex;justify-content:space-between;align-items:center}
+.prow .price{font-family:var(--serif);font-weight:700;color:var(--rose);font-size:1.1rem}
+.prow button{font-size:.8rem;padding:7px 16px}
+
+/* ── 支付弹窗(演示) ── */
+.overlay{position:fixed;inset:0;background:rgba(59,51,80,.45);z-index:90;display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.paysheet{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:480px;padding:26px 26px 34px;animation:slideup .3s ease}
+@keyframes slideup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.paysheet .ptitle{font-family:var(--serif);font-weight:700;font-size:1.05rem;margin-bottom:2px}
+.paysheet .pdesc2{font-size:.8rem;color:var(--ink-soft);margin-bottom:16px}
+.paysheet .amount{font-family:var(--serif);font-size:2rem;font-weight:700;text-align:center;margin:6px 0 18px}
+.paysheet .amount small{font-size:.9rem;font-weight:600;color:var(--ink-soft)}
+.payrow{display:flex;gap:12px}
+.payrow .btn{flex:1;padding:13px 0}
+.paynote{text-align:center;font-size:.72rem;color:var(--ink-soft);margin-top:12px}
+
+/* ── 购物袋 ── */
+.cart-row{display:flex;gap:16px;align-items:center;padding:14px 18px;margin-bottom:12px}
+.cthumb{width:72px;height:72px;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.cthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cinfo{flex:1;min-width:0}
+.cinfo h3{font-size:.95rem}
+.cinfo .cdesc{font-size:.76rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cinfo .cprice{font-family:var(--serif);font-weight:700;color:var(--rose);margin-top:2px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--violet-deep);font-weight:700;cursor:pointer;line-height:1;transition:.2s}
+.qty button:hover{border-color:var(--violet)}
+.cart-foot{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-size:.92rem;flex-wrap:wrap;gap:12px}
+.cart-foot .ctotal{font-family:var(--serif);font-size:1.25rem;color:var(--rose)}
+.cart-empty{text-align:center;padding:44px 20px;font-size:2rem}
+.cart-empty p{font-size:.95rem;color:var(--ink-soft);margin:10px 0 18px}
+
+/* ── 提示 & 页脚 ── */
+.toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:.88rem;padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{border-top:1px solid var(--line);text-align:center;padding:26px 20px;font-size:.78rem;color:var(--ink-soft)}
+
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .hero-cards{height:230px;transform:scale(.85);transform-origin:top left}
+  .grid3,.reader-grid,.shop-grid{grid-template-columns:1fr 1fr}
+  .zgrid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:560px){
+  .grid3,.reader-grid,.shop-grid{grid-template-columns:1fr}
+  .nav{padding:10px 14px;gap:4px}
+  .logo{font-size:1rem;gap:6px}
+  .logo .moon{width:18px;height:18px}
+  .logo-en{display:none}
+  nav{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{padding:7px 10px;font-size:.82rem;white-space:nowrap;flex-shrink:0}
+  .demo-badge{padding:6px 14px 0}
+  .back-bar{padding:10px 14px 0}
+  main{padding:16px 14px 70px}
+  .profile-top{flex-direction:column}
+  .side{display:none}
+  .domain-grid{grid-template-columns:1fr}
+  .zgrid{grid-template-columns:repeat(3,1fr)}
+  .result,.zodiac-box{padding:20px 16px}
+  .deck{height:352px}
+  .tcard,.scard{width:150px;height:318px;margin-left:-75px}
+  .tcard .front .cimg,.tcard .front .fb{height:225px}
+  .side{width:132px;height:268px;top:24px}
+  .side.l{left:calc(50% - 75px - 108px)}
+  .side.r{left:calc(50% + 75px - 18px)}
+  .hero{padding-top:18px}
+  .hero .btn-ghost{margin-left:0 !important;margin-top:10px}
+  .deck{height:356px}
+  .tcard,.scard{width:160px;height:322px;margin-left:-80px}
+  .tcard .front .cimg,.tcard .front .fb{height:246px}
+  .tcard .front .cname{font-size:.9rem}
+  @keyframes shufL{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-92px) translateY(-8px) rotate(-11deg)}}
+  @keyframes shufR{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(92px) translateY(-5px) rotate(11deg)}}
+  @keyframes shufL2{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-56px) translateY(10px) rotate(-6deg)}}
+  @keyframes shufR2{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(56px) translateY(8px) rotate(6deg)}}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo" onclick="go('home')"><span class="moon"></span>慕月 <span class="logo-en" style="font-weight:400;font-size:.75rem;color:var(--ink-soft)">MOONSENSE</span></div>
+    <nav>
+      <button data-v="home" class="active" onclick="go('home')">首页</button>
+      <button data-v="draw" onclick="go('draw')">每日一牌</button>
+      <button data-v="readers" onclick="go('readers')">塔罗师</button>
+      <button data-v="shop" onclick="go('shop')">好物</button>
+      <button data-v="cart" class="cart-btn" onclick="go('cart')" aria-label="购物袋">🛍️<span class="cart-count" id="cartCount">0</span></button>
+    </nav>
+  </div>
+  <div class="demo-badge"><span>✦ 概念演示 Demo · 所有塔罗师、商品与支付均为虚构演示</span></div>
+</header>
+
+<!-- 返回上一页:位于左侧 logo 下方,全站统一 -->
+<div class="back-bar" id="backBar">
+  <button class="back-btn" onclick="goBack()" aria-label="返回上一页">← 返回</button>
+</div>
+
+<main>
+
+<!-- ═══ 首页 ═══ -->
+<section class="view active" id="v-home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Find your reader</div>
+      <h1>在这里,遇见<em>你信任的</em>塔罗师</h1>
+      <p>每天一次免费抽牌,感情、事业、学业、健康一次看全;想聊得更深,可以预约真实评价背书的塔罗师;她们亲手挑选的水晶好物,也在这里。</p>
+      <button class="btn btn-primary" onclick="go('draw')">✦ 抽取今日牌面</button>
+      <button class="btn btn-ghost" style="margin-left:10px" onclick="go('readers')">逛逛塔罗师</button>
+    </div>
+    <div class="hero-cards" aria-hidden="true">
+      <div class="mini m1">☾</div><div class="mini m2">✦</div><div class="mini m3">☀</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>三步,找到属于你的解读</h2></div>
+    <div class="grid3">
+      <div class="card-box step"><div class="ico">🌙</div><h3>每日免费一抽</h3><p>每天第一次抽牌免费,牌面附感情、事业、学业、健康四维解读,还能解锁你的星座今日运势。</p></div>
+      <div class="card-box step"><div class="ico">🔮</div><h3>按心事找人</h3><p>感情、事业、财运……按你关心的主题筛选塔罗师,真实咨询后的评价全部公开。</p></div>
+      <div class="card-box step"><div class="ico">💜</div><h3>带走一份陪伴</h3><p>塔罗师亲选的水晶手串与牌具,每一件都写着她推荐它的理由。</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>本周人气塔罗师</h2><a onclick="go('readers')">查看全部 →</a></div>
+    <div class="reader-grid" id="homeReaders"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>塔罗师亲选好物</h2><a onclick="go('shop')">进入好物间 →</a></div>
+    <div class="shop-grid" id="homeShop"></div>
+  </div>
+</section>
+
+<!-- ═══ 每日一牌 ═══ -->
+<section class="view" id="v-draw">
+  <div class="draw-wrap">
+    <div class="eyebrow">Card of the day</div>
+    <h1>今日牌面</h1>
+    <p class="draw-sub" id="drawSub">静下心,轻点牌背 · 今日首抽免费</p>
+    <div class="deck">
+      <div class="side l" aria-hidden="true"></div>
+      <div class="side r" aria-hidden="true"></div>
+      <div class="tcard" id="tcard" role="button" tabindex="0" aria-label="点击洗牌并翻开今日牌面">
+        <div class="face back"><div class="star">✦</div><p>MOONSENSE</p></div>
+        <div class="face front" id="cardFront"></div>
+      </div>
+      <div class="shuffle-layer" id="shuffleLayer" aria-hidden="true">
+        <div class="scard s1"></div><div class="scard s2"></div><div class="scard s3"></div><div class="scard s4"></div><div class="scard s5"></div>
+      </div>
+    </div>
+
+    <div class="redraw-row" id="redrawRow">
+      <button class="btn btn-pay" onclick="askRedraw()">🔁 再抽一张 · ¥0.1</button>
+      <div class="free-note">每日首抽免费,复抽 ¥0.1/次(演示,不会真的扣款)</div>
+    </div>
+
+    <div class="card-box result" id="result">
+      <div class="rk" id="rKey"></div>
+      <h3 id="rTitle"></h3>
+      <p class="rmain" id="rText"></p>
+      <div class="domain-grid">
+        <div class="dbox"><div class="dt">💗 感情</div><p id="dLove"></p></div>
+        <div class="dbox"><div class="dt">💼 事业</div><p id="dCareer"></p></div>
+        <div class="dbox"><div class="dt">📖 学业</div><p id="dStudy"></p></div>
+        <div class="dbox"><div class="dt">🌿 健康</div><p id="dHealth"></p></div>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-primary" id="rReaderBtn"></button>
+        <button class="btn btn-ghost" id="rShopBtn"></button>
+      </div>
+    </div>
+
+    <div class="card-box zodiac-box" id="zodiacBox">
+      <h3>⭐ 结合你的星座看今天</h3>
+      <div class="zsub">选择你的星座,免费查看 1 个运势解读;想看其他星座 ¥0.1/个(演示)</div>
+      <div class="zgrid" id="zGrid"></div>
+      <div class="zread" id="zRead">👆 点击上方星座,查看它与「今日牌面」结合的运势解读</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 塔罗师列表 ═══ -->
+<section class="view" id="v-readers">
+  <div class="eyebrow">Readers</div>
+  <h1 style="font-size:1.5rem;margin-bottom:6px">塔罗师</h1>
+  <p style="color:var(--ink-soft);font-size:.9rem;margin-bottom:20px">按你此刻关心的事筛选 · 评价均来自真实完成的咨询(演示数据)</p>
+  <div class="filter-row" id="filterRow"></div>
+  <div class="reader-grid" id="readerGrid"></div>
+</section>
+
+<!-- ═══ 塔罗师主页 ═══ -->
+<section class="view" id="v-profile">
+  <div id="profileBox"></div>
+</section>
+
+<!-- ═══ 商城 ═══ -->
+<section class="view" id="v-shop">
+  <div class="eyebrow">Curated goods</div>
+  <h1 style="font-size:1.5rem;margin-bottom:6px">好物间</h1>
+  <p style="color:var(--ink-soft);font-size:.9rem;margin-bottom:22px">水晶、牌具与香氛 · 每一件都有一位塔罗师写下推荐理由</p>
+  <div class="shop-grid" id="shopGrid"></div>
+</section>
+
+<!-- ═══ 购物袋 ═══ -->
+<section class="view" id="v-cart">
+  <div class="eyebrow">Shopping bag</div>
+  <h1 style="font-size:1.5rem;margin-bottom:6px">购物袋</h1>
+  <p style="color:var(--ink-soft);font-size:.9rem;margin-bottom:22px">演示环境 · 结算不会产生真实扣款</p>
+  <div id="cartBox"></div>
+</section>
+
+</main>
+
+<!-- ═══ 支付弹窗(演示) ═══ -->
+<div class="overlay" id="payOverlay" role="dialog" aria-modal="true">
+  <div class="paysheet">
+    <div class="ptitle" id="payTitle">确认支付</div>
+    <div class="pdesc2" id="payDesc"></div>
+    <div class="amount">¥ <span id="payAmt">0.10</span> <small>元</small></div>
+    <div class="payrow">
+      <button class="btn btn-ghost" onclick="closePay()">取消</button>
+      <button class="btn btn-pay" id="payConfirm">确认支付(演示)</button>
+    </div>
+    <div class="paynote">演示环境 · 点击确认不会产生任何真实扣款</div>
+  </div>
+</div>
+
+<footer>慕月 Moonsense · 作品集概念演示 · 页面中所有人物、评价、商品、价格与支付流程均为虚构<br>本产品定位为情绪陪伴与自我探索工具,不构成任何决策建议<br>牌面图像:Rider–Waite–Smith 塔罗 1909 年原版(公有领域, via Wikimedia Commons) · 商品图:Unsplash(免费许可)</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─────────── 数据(全部虚构) ─────────── */
+const READERS=[
+ {id:1,name:"苏眠月",title:"慕月认证 · 从业5年",tags:["感情","自我成长"],grad:["#b8a6e8","#7c6baf"],emoji:"🌙",rating:4.9,orders:1284,price:168,cert:true,
+  bio:"擅长亲密关系与个人课题梳理。我不预测结局,我陪你看清自己此刻真正想要什么。",
+  reviews:[{u:"小鹿**",s:5,t:"聊完之后突然就不焦虑了,姐姐没有吓唬我,反而一直在帮我理思路。"},{u:"Momo*",s:5,t:"第三次复购了,每次纠结的时候来聊聊,像有个很懂你的朋友。"}]},
+ {id:2,name:"陆星野",title:"慕月认证 · 从业7年",tags:["事业","财运"],grad:["#f3c98b","#c9a86a"],emoji:"⭐",rating:4.8,orders:962,price:228,cert:true,
+  bio:"前互联网从业者转行塔罗,擅长职业选择、跳槽时机与副业方向的牌阵解读。",
+  reviews:[{u:"阿泽**",s:5,t:"用很理性的方式解牌,聊完对两个offer的取舍清晰多了。"},{u:"Cici*",s:4,t:"预约有点难约,但确实值得等。"}]},
+ {id:3,name:"顾迟迟",title:"新锐塔罗师 · 从业2年",tags:["感情","学业"],grad:["#f0b4c8","#e8a6b8"],emoji:"🌸",rating:4.9,orders:436,price:88,cert:false,
+  bio:"温柔系解读,擅长暗恋、暧昧期与异地恋议题。第一次接触塔罗的话,从我开始刚刚好。",
+  reviews:[{u:"柚子**",s:5,t:"价格友好,解读很细,完全没有催我加钟,好感度拉满。"},{u:"临安*",s:5,t:"考研择校抽的牌,聊完心定了很多。"}]},
+ {id:4,name:"白鹭",title:"慕月认证 · 从业6年",tags:["自我成长","感情"],grad:["#a6d8cf","#6bafa0"],emoji:"🕊️",rating:4.7,orders:807,price:198,cert:true,
+  bio:"心理学背景,把塔罗当作自我觉察的镜子。适合想认真梳理内在课题的你。",
+  reviews:[{u:"星辞**",s:5,t:"更像一次深度的自我对话,结束后写了三页日记。"},{u:"南南*",s:4,t:"节奏偏慢但很扎实,适合不赶时间的深聊。"}]},
+ {id:5,name:"季无咎",title:"新锐塔罗师 · 从业3年",tags:["财运","事业"],grad:["#9db8e8","#6b8aaf"],emoji:"🌊",rating:4.8,orders:519,price:128,cert:false,
+  bio:"擅长小生意主理人和自由职业者的方向梳理,解牌直接、不绕弯。",
+  reviews:[{u:"开花**",s:5,t:"关于工作室要不要扩张的问题,给了我很实在的视角。"},{u:"Leo*",s:5,t:"说话直接但不冒犯,喜欢这种风格。"}]},
+ {id:6,name:"温叙",title:"慕月认证 · 从业8年",tags:["学业","自我成长"],grad:["#d8c3a6","#af946b"],emoji:"🍂",rating:5.0,orders:1530,price:258,cert:true,
+  bio:"站内最早入驻的塔罗师之一。擅长长期陪伴式咨询,许多客人从高中聊到了工作。",
+  reviews:[{u:"苔米**",s:5,t:"跟了温叙老师四年,人生每个路口都来聊一次,像老朋友。"},{u:"叽里*",s:5,t:"贵有贵的道理,解读的层次完全不一样。"}]}
+];
+const PRODUCTS=[
+ {id:1,name:"月光石手串 · 安眠",desc:"苏眠月亲选:送给睡前想太多的你",price:129,emoji:"🤍",bg:"linear-gradient(150deg,#efeafa,#dcd2f2)",img:"https://images.unsplash.com/photo-1642731797509-99a8faa9d701?fm=jpg&q=60&w=800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y3J5c3RhbCUyMGJyYWNlbGV0fGVufDB8fDB8fHww"},
+ {id:2,name:"紫水晶手串 · 静心",desc:"白鹭推荐:冥想与梳理情绪时戴",price:159,emoji:"💜",bg:"linear-gradient(150deg,#e6dcf7,#cbb8ec)",img:"https://images.unsplash.com/photo-1743127671067-62af70aa67c2?fm=jpg&q=60&w=800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y3J5c3RhbCUyMGJyYWNlbGV0fGVufDB8fDB8fHww"},
+ {id:3,name:"黄水晶手串 · 招财",desc:"陆星野推荐:搞事业人的桌边搭子",price:139,emoji:"💛",bg:"linear-gradient(150deg,#faf0dc,#f0dcae)",img:"https://images.unsplash.com/photo-1780432036859-6d7e96126458?fm=jpg&q=60&w=800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGNpdHJpbmUlMjBjcnlzdGFsfGVufDB8fDB8fHww"},
+ {id:4,name:"韦特塔罗牌 · 入门套装",desc:"含新手指南手册,顾迟迟编写",price:98,emoji:"🎴",bg:"linear-gradient(150deg,#e8dff5,#d4c5ee)",img:"https://commons.wikimedia.org/wiki/Special:FilePath/RWS1909_-_19_Sun.jpeg?width=500"},
+ {id:5,name:"粉晶手串 · 桃花",desc:"顾迟迟亲选:给暧昧期一点勇气",price:119,emoji:"🌷",bg:"linear-gradient(150deg,#fbe8ee,#f5cdd9)",img:"https://images.unsplash.com/photo-1586658066544-a87cdd681398?fm=jpg&q=60&w=800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8cm9zZSUyMHF1YXJ0enxlbnwwfHwwfHx8MA%3D%3D"},
+ {id:6,name:"冥想水晶球 · 净化",desc:"温叙推荐:开牌前的仪式感",price:169,emoji:"🔮",bg:"linear-gradient(150deg,#eaf3ee,#cfe4d7)",img:"https://images.unsplash.com/photo-1563640369608-c78d5c705ed0?fm=jpg&q=60&w=800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGNyeXN0YWwlMjBiYWxsfGVufDB8fDB8fHww"}
+];
+/* 牌面图:1909年原版韦特塔罗(公有领域, Wikimedia Commons) */
+const IMGBASE="https://commons.wikimedia.org/wiki/Special:FilePath/";
+/* 每张牌:img 图片文件名 | 正位: k关键词 t总述 love/career/study/health | 逆位: rk/rt/rlove/rcareer/rstudy/rhealth */
+const CARDS=[
+ {n:"愚者",en:"THE FOOL",g:"🌈",d:"自我成长",img:"RWS1909_-_00_Fool.jpeg",
+  k:"新的开始",t:"今天适合带一点天真上路。那个你犹豫很久的小尝试,不必等到万事俱备——先迈出半步,路会自己出现。",
+  love:"暧昧里别想太多,约出来见一面,比来回试探十天更有用。",career:"新项目、新岗位都可以大胆举手,新手光环今天在保护你。",study:"换一种学习方法试试,老办法今天行不通,新思路反而开窍。",health:"适合开启一项新运动,从二十分钟散步开始就很好。",
+  rk:"三思而行",rt:"逆位的愚者提醒你:热情很好,但今天别蒙着眼睛上路。先看清脚下的悬崖,再决定跳不跳。",
+  rlove:"一时冲动的告白容易翻车,再观察两天不迟。",rcareer:"新机会先别急着答应,条款和坑都看仔细。",rstudy:"别频繁换方法,先把一个方法学透。",rhealth:"避免逞强运动,循序渐进才不受伤。"},
+ {n:"魔术师",en:"THE MAGICIAN",g:"✨",d:"事业",img:"RWS1909_-_01_Magician.jpeg",
+  k:"心想事成",t:"你手里的资源比你以为的多。今天很适合主动开口、主动展示,把想法说出来的那一刻,它就开始成真了。",
+  love:"主动开口的人今天有糖吃,心意别憋着,说出来。",career:"适合提案、谈判、面试,你的表达力全天在线。",study:"把学到的讲给别人听,输出倒逼输入,效果翻倍。",health:"精力充沛,但别拿来熬夜,见好就收。",
+  rk:"谨防空谈",rt:"逆位的魔术师暗示能量分散或言过其实。今天少立一个flag,把手上那件事真正做完,胜过说十句漂亮话。",
+  rlove:"甜言蜜语听听就好,重点看行动。",rcareer:"提案先打磨再交,细节今天会被追问。",rstudy:"少囤资料多动笔,收藏不等于学会。",rhealth:"精力透支预警,今晚必须早睡。"},
+ {n:"女祭司",en:"THE HIGH PRIESTESS",g:"🌙",d:"自我成长",img:"RWS1909_-_02_High_Priestess.jpeg",
+  k:"倾听直觉",t:"答案其实已经在你心里了。今天少刷一点手机,给直觉留一点安静的空间,它想告诉你一些事。",
+  love:"对方没说出口的情绪,你其实感觉到了,相信那份直觉。",career:"多听少说,会议里安静的观察者反而掌握全局。",study:"适合深读与复盘,关掉通知,效率翻倍。",health:"留意睡眠质量,睡前给自己五分钟冥想。",
+  rk:"情绪迷雾",rt:"逆位的女祭司提示直觉正被噪音干扰。今天别过度解读别人的只言片语,事实永远比脑补可靠。",
+  rlove:"别猜了,大多数误会都来自想太多。",rcareer:"信息不全时按兵不动,今天先别拍板。",rstudy:"静不下心就先运动十分钟再回来学。",rhealth:"睡前放下手机,思绪也需要关机。"},
+ {n:"皇后",en:"THE EMPRESS",g:"🌹",d:"感情",img:"RWS1909_-_03_Empress.jpeg",
+  k:"温柔丰盛",t:"照顾好自己,是今天最重要的事。吃顿好的、睡个好觉,你值得被自己温柔对待,丰盛会随之而来。",
+  love:"被爱和被照顾都值得坦然接受,别急着回礼。",career:"照顾好团队情绪的人,今天会收获信任与人心。",study:"劳逸结合,学累了就休息,状态回来了效率自然高。",health:"好好吃饭比任何补品都管用,今天请善待你的胃。",
+  rk:"过度消耗",rt:"逆位的皇后提醒你付出过头了。一直照顾所有人的你,今天请学会说「不」,把温柔先留一份给自己。",
+  rlove:"一味讨好换不来珍惜,先把自己爱好。",rcareer:"别大包大揽,学会把任务分出去。",rstudy:"别帮别人讲题讲到自己没时间复习。",rhealth:"用甜食解压有上限,适量就好。"},
+ {n:"皇帝",en:"THE EMPEROR",g:"🏔️",d:"事业",img:"RWS1909_-_04_Emperor.jpeg",
+  k:"稳住节奏",t:"今天适合做计划、定规则。混乱的事情需要你拿出一点掌控力,先列个清单,再逐一击破。",
+  love:"关系里立一点边界不是冷漠,是长久的开始。",career:"适合定计划、做决策,今天要拿出你的主见。",study:"制定一张严格的时间表,你今天执行力满格。",health:"规律作息是关键词,说几点睡就几点睡。",
+  rk:"松一松手",rt:"逆位的皇帝暗示控制过了头。今天试着放下「必须听我的」,认真倾听一次,局面反而会松动。",
+  rlove:"少讲道理多共情,赢了争论会输了感情。",rcareer:"硬推方案会遇阻,先去争取几个盟友。",rstudy:"计划排太满反而容易崩,留出弹性。",rhealth:"紧绷太久了,给肩颈做一次放松。"},
+ {n:"恋人",en:"THE LOVERS",g:"💞",d:"感情",img:"RWS1909_-_06_Lovers.jpeg",
+  k:"心之所向",t:"面对选择,别只算利弊——问问自己更喜欢哪一个。今天的关系运很亮,适合表达真实的心意。",
+  love:"心动藏不住,今天适合表白、约会、和好。",career:"合作运佳,选对搭档比单打独斗更明智。",study:"找个学习搭子互相监督,进度会快很多。",health:"心情好身体就好,多和喜欢的人待在一起。",
+  rk:"选择困难",rt:"逆位的恋人提示关系失衡或立场摇摆。今天别在两难里硬选,先弄清自己的底线,答案自然浮现。",
+  rlove:"暧昧不清的关系,是时候问清楚了。",rcareer:"合作里别当老好人,权责要提前谈清。",rstudy:"二选一纠结时,回到最初的目标做决定。",rhealth:"情绪影响食欲,按时吃饭别将就。"},
+ {n:"战车",en:"THE CHARIOT",g:"🛞",d:"事业",img:"RWS1909_-_07_Chariot.jpeg",
+  k:"全速前进",t:"目标很清楚的话,今天就是冲刺日。别被杂音带偏,你的意志力今天格外强,用它。",
+  love:"喜欢就直接一点,犹豫才是感情里最大的敌人。",career:"冲刺日,目标明确的事一鼓作气推到底。",study:"适合刷题与攻坚,难啃的章节今天啃得动。",health:"运动欲望强,去出一身汗,记得先热身。",
+  rk:"欲速不达",rt:"逆位的战车提醒你方向可能跑偏。冲得越猛越要抬头看路,今天停下来校准方向,一点也不丢人。",
+  rlove:"步子迈太快会吓到对方,节奏慢一点。",rcareer:"硬刚不如迂回,换一条路径试试。",rstudy:"刷题求量不求质,是最隐蔽的无效努力。",rhealth:"运动注意防护,今天容易拉伤。"},
+ {n:"力量",en:"STRENGTH",g:"🦁",d:"自我成长",img:"RWS1909_-_08_Strength.jpeg",
+  k:"温柔的勇气",t:"真正的强大不是硬碰硬。今天遇到棘手的人或事,试试放软语气、稳住内心,你会赢得更漂亮。",
+  love:"温柔比强势更有力量,先软下来的人其实是赢家。",career:"棘手的人际问题,以柔克刚今天特别管用。",study:"和难题死磕不如换个角度,耐心是你的武器。",health:"压力有点大,做做拉伸,深呼吸三次再继续。",
+  rk:"内耗预警",rt:"逆位的力量暗示自我怀疑正在偷偷耗电。你不需要向任何人证明什么,先把心里那头小狮子安抚好。",
+  rlove:"没安全感就直接说出来,别用冷战试探。",rcareer:"被质疑时别急着自我否定,拿数据说话。",rstudy:"畏难情绪上头时,把大任务切成小块。",rhealth:"压力开始躯体化,深呼吸加散步。"},
+ {n:"命运之轮",en:"WHEEL OF FORTUNE",g:"🎡",d:"财运",img:"RWS1909_-_10_Wheel_of_Fortune.jpeg",
+  k:"转机将至",t:"停滞很久的事情今天可能出现新变量。留意那些「恰好」发生的小事,顺势而为,别逆着转盘用力。",
+  love:"缘分在流动,旧人可能回头,新人可能出现。",career:"变动不是坏事,顺势调整方向会有惊喜。",study:"考运有波动,把基础题稳稳拿住最重要。",health:"作息被打乱也别慌,顺着身体的节奏来。",
+  rk:"逆流暂避",rt:"逆位的命运之轮提示时机未到。今天的不顺不是针对你,只是转盘还没转到你,耐心等风向变。",
+  rlove:"旧问题又重演?先跳出循环再谈感情。",rcareer:"变动带来阵痛,守住手上的核心业务。",rstudy:"发挥失常别慌,复盘比懊悔有用一百倍。",rhealth:"作息乱了,就从今晚开始重置。"},
+ {n:"星星",en:"THE STAR",g:"⭐",d:"自我成长",img:"RWS1909_-_17_Star.jpeg",
+  k:"希望回来了",t:"前阵子的疲惫正在退潮。今天适合许愿、立一个小目标,宇宙的信号灯是绿色的。",
+  love:"释怀之后,新的心动才有位置进来。",career:"低谷已过,适合许一个季度目标并开始铺路。",study:"坚持的努力开始显形,保持节奏别松劲。",health:"多喝水、早点睡,身体正在悄悄恢复。",
+  rk:"信心低电量",rt:"逆位的星星提醒你,别把一次失望放大成全部。希望没有消失,只是今天云层厚了一点,等它散。",
+  rlove:"别用过去的伤,去衡量现在这个人。",rcareer:"目标暂时模糊,就先做好眼前的小事。",rstudy:"一次分数不代表全部,调整后再出发。",rhealth:"多晒太阳多补水,情绪也需要光合作用。"},
+ {n:"月亮",en:"THE MOON",g:"🌕",d:"感情",img:"RWS1909_-_18_Moon.jpeg",
+  k:"看清迷雾",t:"有些不安可能只是想象在加戏。今天别急着下结论,把担心写下来,你会发现大半都站不住脚。",
+  love:"疑心生暗鬼,与其反复猜,不如直接问清楚。",career:"信息还不透明,重要决定再等等,先收集事实。",study:"容易分心走神,把手机放到另一个房间去。",health:"情绪影响肠胃,今天吃得清淡温和一些。",
+  rk:"迷雾散去",rt:"逆位的月亮其实是个好消息:迷雾开始散了。之前担心的事会逐渐水落石出,别再自己吓自己。",
+  rlove:"真相正在浮出水面,坦诚沟通正当时。",rcareer:"隐藏的问题暴露出来,反而是解决的机会。",rstudy:"考前焦虑很正常,写下来它就轻了一半。",rhealth:"睡眠在改善,保持你的睡前小仪式。"},
+ {n:"太阳",en:"THE SUN",g:"☀️",d:"财运",img:"RWS1909_-_19_Sun.jpeg",
+  k:"尽情发光",t:"今天是充电满格的一天,适合见朋友、晒太阳、做让你开心的事。你的好状态会感染身边的人。",
+  love:"大方展示你的喜欢,阳光的人最有魅力。",career:"成果适合拿出来晒,今天的曝光都是加分项。",study:"状态极佳,把最难的科目安排在今天。",health:"出门晒晒太阳,活力值直接拉满。",
+  rk:"乌云挡光",rt:"逆位的太阳提示快乐被小事遮住了。成功仍然在路上,只是延迟到账,别因为一朵云否定整个白天。",
+  rlove:"小别扭别过夜,主动破冰的人最可爱。",rcareer:"成果被忽视了?主动汇报,提高可见度。",rstudy:"状态有起伏很正常,别跟自己较劲。",rhealth:"补足水分,午后小睡十五分钟回血。"}
+];
+/* 十二星座:main 中 {k} 会替换为当日牌面关键词;含感情/事业/幸运项 */
+const ZODIAC=[
+ {n:"白羊座",e:"♈",color:"珊瑚红",tip:"出门快走十分钟,把好运踩在脚下",
+  main:"「{k}」把你的行动力直接拉满,那些想了很久的事,今天就是动手的最佳时机。上午的果断会带来下午的好消息,别在细节里内耗。",
+  love:"单身者桃花藏在运动或团体活动里;有伴的适合来一场说走就走的小约会。",
+  work:"适合主动请缨、抢占先机,你的冲劲今天会被看见。"},
+ {n:"金牛座",e:"♉",color:"苔藓绿",tip:"给自己泡一杯热茶,慢慢喝完",
+  main:"「{k}」提醒你慢慢来反而快。今天适合处理和钱、和长期规划有关的事,你的踏实会换来实打实的回报。",
+  love:"感情里的安全感来自坦诚,把心里那句话好好说出口。",
+  work:"财运小旺,适合记账、盘点和谈长期合作。"},
+ {n:"双子座",e:"♊",color:"柠檬黄",tip:"主动给一位老朋友发条消息",
+  main:"「{k}」点亮你的社交场,今天说出口的话都自带传播力。一条久未联系的消息可能带来惊喜,记得及时回复。",
+  love:"聊得来依然是你的第一吸引力,机智幽默今天加倍生效。",
+  work:"适合对接、汇报、谈合作,信息差就是你的机会。"},
+ {n:"巨蟹座",e:"♋",color:"贝壳白",tip:"今晚早点回家,好好吃一顿饭",
+  main:"「{k}」让你格外想念熟悉的温度。今天不必强撑社交,把时间留给真正重要的人,能量会悄悄回满。",
+  love:"一顿用心准备的晚餐,胜过十句漂亮情话。",
+  work:"适合处理内部协作与售后维护,你的细腻是团队的黏合剂。"},
+ {n:"狮子座",e:"♌",color:"暖金",tip:"穿上那件最让你有气场的衣服",
+  main:"「{k}」为你打光,今天的舞台属于你。大胆展示成果,你的自信会成为最好的说服力,但记得把掌声分给队友。",
+  love:"你的热烈今天格外迷人,主动一点,对方接得住。",
+  work:"适合演示、路演、争取资源,聚光灯已经就位。"},
+ {n:"处女座",e:"♍",color:"雾灰蓝",tip:"整理桌面十分钟,顺便整理心情",
+  main:"「{k}」帮你把混乱理成秩序。今天列出的清单会被逐项划掉,这种掌控感就是你的能量来源,但也请对自己宽容一点。",
+  love:"少一点挑剔,多一点表达,对方需要听到你的肯定。",
+  work:"适合复盘、纠错、优化流程,细节里藏着你的功劳。"},
+ {n:"天秤座",e:"♎",color:"藕荷粉",tip:"做完决定就深呼吸,不再回头",
+  main:"「{k}」替你按下了决定键。纠结许久的选择今天会自然明朗,跟着让你更舒服的那个选项走,不必让所有人满意。",
+  love:"暧昧期迎来一次自然的靠近,顺势而为就好。",
+  work:"适合调解分歧、争取共识,你的平衡感价值千金。"},
+ {n:"天蝎座",e:"♏",color:"暗夜紫",tip:"把心里的洞察写进备忘录,先不说破",
+  main:"「{k}」磨利了你的直觉,今天你能一眼看穿事情的本质。洞察是你的武器,但先观察、后行动,时机比真相更重要。",
+  love:"深度联结的一天,适合来一次交心长谈。",
+  work:"适合研究、分析、排查问题,别人看不见的你看得见。"},
+ {n:"射手座",e:"♐",color:"晴空蓝",tip:"午休出门,走一条没走过的路",
+  main:"「{k}」在向远方招手,今天的好运在你的活动半径之外。换条路线、换个环境,新鲜感会带来新灵感。",
+  love:"一起去没去过的地方,感情在路上升温。",
+  work:"适合开拓新市场、学习新技能,跳出舒适区就有收获。"},
+ {n:"摩羯座",e:"♑",color:"岩石棕",tip:"完成一件拖了很久的小事",
+  main:"「{k}」暗示你的坚持正在被看见。今天不需要新的宏图,把手上的事再往前推一格,认可与回报都在路上。",
+  love:"务实的关心最动人,帮对方解决一件具体的小事。",
+  work:"适合收尾、交付与争取长期承诺,靠谱是你的招牌。"},
+ {n:"水瓶座",e:"♒",color:"电光蓝",tip:"把今天冒出的点子全部记下来",
+  main:"「{k}」为你接通灵感频道,今天的奇思妙想含金量很高。别急着自我否定,把点子记下来,它可能是下个月的答案。",
+  love:"聊点新鲜话题,精神共鸣是你们的保鲜剂。",
+  work:"适合头脑风暴与方案创新,常规之外才是你的主场。"},
+ {n:"双鱼座",e:"♓",color:"薄雾粉",tip:"睡前听一首喜欢的歌,只是听歌",
+  main:"「{k}」放大了你的感受力,今天适合创作、疗愈与陪伴。你的温柔是稀缺资源,记得先分一份给自己。",
+  love:"共情让你魅力翻倍,一句「我懂你」抵过千言万语。",
+  work:"适合文案、设计等需要感受力的工作,灵感全天在线。"}
+];
+const DOMAIN_PRODUCT={"感情":5,"事业":3,"财运":3,"自我成长":2,"学业":4};
+
+/* ─────────── 视图切换 & 返回首页箭头 ─────────── */
+/* 页面历史栈:任何页面都可返回上一页;回到首页则清空栈(首页不显示返回) */
+let navStack=[],curView='home',curPayload=null;
+function applyView(v,payload){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.getElementById('v-'+v).classList.add('active');
+  document.querySelectorAll('nav button[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v||(v==='profile'&&b.dataset.v==='readers')));
+  if(v==='readers'&&payload)setFilter(payload);
+  if(v==='profile')renderProfile(payload);
+  if(v==='cart')renderCart();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function go(v,payload){
+  payload=payload??null;
+  if(v===curView&&payload===curPayload)return;
+  if(v==='home')navStack=[];else navStack.push({v:curView,p:curPayload});
+  curView=v;curPayload=payload;
+  applyView(v,payload);updateBack();
+}
+function goBack(){
+  const prev=navStack.pop();if(!prev)return;
+  curView=prev.v;curPayload=prev.p;
+  applyView(prev.v,prev.p);updateBack();
+}
+function updateBack(){document.getElementById('backBar').style.display=(navStack.length>0&&curView!=='home')?'block':'none';}
+updateBack();
+
+/* ─────────── 密码学级随机 + Fisher-Yates 洗牌 ─────────── */
+function rnd(n){ /* 0 ~ n-1 的均匀随机整数,拒绝采样消除取模偏差 */
+  const max=Math.floor(0xFFFFFFFF/n)*n;const a=new Uint32Array(1);
+  do{crypto.getRandomValues(a);}while(a[0]>=max);
+  return a[0]%n;
+}
+let deckOrder=[];
+function reshuffle(){
+  deckOrder=CARDS.map((_,i)=>i);
+  for(let i=deckOrder.length-1;i>0;i--){const j=rnd(i+1);[deckOrder[i],deckOrder[j]]=[deckOrder[j],deckOrder[i]];}
+}
+let lastIdx=-1;
+function nextCardIdx(){
+  if(deckOrder.length===0)reshuffle();
+  /* 双重随机:每次抽取前对剩余牌再做一次 Fisher-Yates 洗切 */
+  for(let i=deckOrder.length-1;i>0;i--){const j=rnd(i+1);[deckOrder[i],deckOrder[j]]=[deckOrder[j],deckOrder[i]];}
+  let idx=deckOrder.pop();
+  if(idx===lastIdx&&deckOrder.length>0){const alt=deckOrder.pop();deckOrder.unshift(idx);idx=alt;}
+  lastIdx=idx;return idx;
+}
+
+/* ─────────── 抽牌流程:洗牌动画 → 发牌 → 翻牌;首抽免费,复抽 ¥0.1(演示) ─────────── */
+let drawn=false,busy=false,currentCard=null;
+let zodiacFree=null;const zodiacUnlocked=new Set();
+const tcard=document.getElementById('tcard');
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function runShuffle(cb){ /* 模拟洗牌:五张牌左右交错切洗约1.6秒 */
+  if(reduceMotion){cb();return;}
+  const layer=document.getElementById('shuffleLayer');
+  document.getElementById('drawSub').textContent='正在为你洗牌 …';
+  layer.classList.add('go');
+  setTimeout(()=>{layer.classList.remove('go');
+    tcard.classList.add('deal');            /* 发牌落定的一下 */
+    setTimeout(()=>{tcard.classList.remove('deal');cb();},360);
+  },1600);
+}
+let currentRev=false,currentK="";
+function revealCard(){
+  currentCard=CARDS[nextCardIdx()];
+  currentRev=rnd(2)===1;                       /* 50% 概率逆位,同样走密码学随机 */
+  const c=currentCard,rev=currentRev;
+  currentK=rev?c.rk:c.k;
+  document.getElementById('cardFront').innerHTML=
+    `<img class="cimg${rev?' rev':''}" src="${IMGBASE+c.img}?width=500" alt="${c.n}牌面" onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'"><div class="fb">${c.g}</div><div class="cname">${c.n}<span class="pos-tag ${rev?'pos-rev':'pos-up'}">${rev?'逆位':'正位'}</span></div><div class="ckey">${currentK}</div>`;
+  tcard.classList.add('flipped');
+  setTimeout(()=>{
+    document.getElementById('rKey').textContent=`今日关键词 · ${currentK}`;
+    document.getElementById('rTitle').innerHTML=`${c.n} ${c.g} <span class="pos-tag ${rev?'pos-rev':'pos-up'}">${rev?'逆位':'正位'}</span>`;
+    document.getElementById('rText').textContent=rev?c.rt:c.t;
+    document.getElementById('dLove').textContent=rev?c.rlove:c.love;
+    document.getElementById('dCareer').textContent=rev?c.rcareer:c.career;
+    document.getElementById('dStudy').textContent=rev?c.rstudy:c.study;
+    document.getElementById('dHealth').textContent=rev?c.rhealth:c.health;
+    document.getElementById('rReaderBtn').textContent=`找擅长「${c.d}」的塔罗师聊聊 →`;
+    document.getElementById('rReaderBtn').onclick=()=>go('readers',c.d);
+    const p=PRODUCTS.find(x=>x.id===DOMAIN_PRODUCT[c.d]);
+    document.getElementById('rShopBtn').textContent=`${p.emoji} 看看今日幸运物`;
+    document.getElementById('rShopBtn').onclick=()=>go('shop');
+    document.getElementById('result').classList.add('show');
+    document.getElementById('redrawRow').classList.add('show');
+    renderZodiac();
+    if(zodiacFree!==null)showZodiacRead(zodiacFree,true); /* 换牌后刷新已选星座的解读 */
+    document.getElementById('zodiacBox').classList.add('show');
+    const t=new Date();
+    document.getElementById('drawSub').textContent=`${t.getMonth()+1}月${t.getDate()}日 · 每一次抽取都由随机洗牌决定`;
+    busy=false;
+  },650);
+}
+function doFirstDraw(){
+  if(drawn||busy)return;drawn=true;busy=true;
+  runShuffle(revealCard);
+}
+tcard.addEventListener('click',doFirstDraw);
+tcard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();doFirstDraw();}});
+
+function askRedraw(){
+  if(busy)return;
+  openPay('再抽一张牌','重新洗牌,为你抽取一张新的牌面',()=>{
+    busy=true;
+    tcard.classList.remove('flipped');
+    document.getElementById('result').classList.remove('show');
+    setTimeout(()=>runShuffle(revealCard),420);
+  });
+}
+
+/* ─────────── 星座运势:1个免费,其余 ¥0.1(演示) ─────────── */
+function renderZodiac(){
+  document.getElementById('zGrid').innerHTML=ZODIAC.map((z,i)=>{
+    const unlocked=zodiacUnlocked.has(i);
+    const lock=(zodiacFree===null||unlocked||zodiacFree===i)?'':'<span class="lock">🔒</span>';
+    return `<div class="zchip${zodiacFree===i?' sel':''}" role="button" tabindex="0" onclick="pickZodiac(${i})" onkeydown="if(event.key==='Enter')pickZodiac(${i})">${lock}<div class="ze">${z.e}</div><div class="zn">${z.n}</div></div>`;
+  }).join('');
+  if(zodiacFree===null){
+    document.getElementById('zRead').innerHTML='👆 点击上方星座,查看它与「今日牌面」结合的运势解读(首个免费)';
+  }
+}
+function showZodiacRead(i,free){
+  const z=ZODIAC[i],ci=CARDS.indexOf(currentCard);
+  const stars=3+((ci+i)%3);                 /* 运势指数 3~5 星,由牌面+星座共同决定 */
+  const lucky=((ci+1)*(i+3))%9+1;           /* 幸运数字 1~9 */
+  document.getElementById('zRead').innerHTML=`
+    <div class="zr-head"><b>${z.e} ${z.n} · 今日运势</b><span class="zstars">${"★".repeat(stars)}${"☆".repeat(5-stars)}</span>${free?'<span class="zfree-tag">免费</span>':''}</div>
+    <p class="zr-main">${z.main.replaceAll('{k}',currentK)}</p>
+    <div class="zr-grid">
+      <div><b>💗 感情</b>${z.love}</div>
+      <div><b>💼 事业学业</b>${z.work}</div>
+    </div>
+    <div class="zr-lucky">
+      <span>🎨 幸运色 · ${z.color}</span><span>🔢 幸运数字 · ${lucky}</span><span>🍀 开运小事 · ${z.tip}</span>
+    </div>`;
+  document.querySelectorAll('.zchip').forEach((c,idx)=>c.classList.toggle('sel',idx===i));
+}
+function pickZodiac(i){
+  if(zodiacFree===null){zodiacFree=i;renderZodiac();showZodiacRead(i,true);
+    toast('已为你解锁本星座今日运势(免费)');return;}
+  if(i===zodiacFree||zodiacUnlocked.has(i)){showZodiacRead(i,i===zodiacFree);return;}
+  const z=ZODIAC[i];
+  openPay(`解锁 ${z.n} 运势`,`查看 ${z.e} ${z.n} 与今日牌面结合的完整运势解读`,()=>{
+    zodiacUnlocked.add(i);renderZodiac();showZodiacRead(i,false);
+  });
+}
+
+/* ─────────── 支付弹窗(演示) ─────────── */
+let payCb=null,payAmount='0.10';
+function openPay(title,desc,cb,amt){
+  payCb=cb;payAmount=amt||'0.10';
+  document.getElementById('payTitle').textContent=title;
+  document.getElementById('payDesc').textContent=desc;
+  document.getElementById('payAmt').textContent=payAmount;
+  document.getElementById('payOverlay').classList.add('show');
+}
+function closePay(){document.getElementById('payOverlay').classList.remove('show');payCb=null;}
+document.getElementById('payConfirm').onclick=()=>{
+  const cb=payCb;closePay();
+  toast(`支付成功 ¥${payAmount}(演示,未真实扣款)`);
+  if(cb)setTimeout(cb,300);
+};
+document.getElementById('payOverlay').addEventListener('click',e=>{if(e.target.id==='payOverlay')closePay();});
+
+/* ─────────── 塔罗师 ─────────── */
+function readerCard(r){
+  return `<div class="card-box reader" onclick="go('profile',${r.id})">
+    ${r.cert?'<span class="badge-cert">✦ 认证</span>':''}
+    <div class="avatar" style="background:linear-gradient(140deg,${r.grad[0]},${r.grad[1]})">${r.emoji}</div>
+    <h3>${r.name}</h3><div class="rtitle">${r.title}</div>
+    <div class="tagrow">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <div class="rmeta"><span>⭐ <b>${r.rating}</b> · ${r.orders}次咨询</span><span><b style="color:var(--rose)">¥${r.price}</b>/次起</span></div>
+  </div>`;
+}
+let curFilter="全部";
+function setFilter(f){curFilter=f;renderReaders();
+  document.querySelectorAll('#filterRow .chip').forEach(c=>c.classList.toggle('active',c.textContent===f));}
+function renderReaders(){
+  const list=curFilter==="全部"?READERS:READERS.filter(r=>r.tags.includes(curFilter));
+  document.getElementById('readerGrid').innerHTML=list.map(readerCard).join('');
+}
+function renderProfile(id){
+  const r=READERS.find(x=>x.id===id);
+  document.getElementById('profileBox').innerHTML=`
+  <div class="card-box profile-top">
+    <div class="avatar" style="background:linear-gradient(140deg,${r.grad[0]},${r.grad[1]})">${r.emoji}</div>
+    <div style="flex:1">
+      <h2>${r.name} ${r.cert?'<span class="badge-cert" style="position:static;vertical-align:middle">✦ 认证</span>':''}</h2>
+      <div class="rtitle" style="font-size:.85rem;color:var(--ink-soft)">${r.title} · ${r.tags.join(' / ')}</div>
+      <div class="stats"><div><b>${r.rating}</b><span>综合评分</span></div><div><b>${r.orders}</b><span>完成咨询</span></div><div><b>98%</b><span>好评率</span></div></div>
+      <p style="font-size:.92rem;margin:8px 0 16px">${r.bio}</p>
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+        <span class="price-line"><b>¥${r.price}</b> /次起 · 文字或语音</span>
+        <button class="btn btn-primary" onclick="toast('Demo 演示:此处将进入「选择牌阵与时间」的预约流程')">预约咨询</button>
+      </div>
+    </div>
+  </div>
+  <h3 style="margin:22px 0 12px;font-size:1.05rem">真实咨询评价</h3>
+  ${r.reviews.map(v=>`<div class="card-box review"><div class="rhead"><span>${v.u} · 已完成咨询</span><span class="stars">${"★".repeat(v.s)}${"☆".repeat(5-v.s)}</span></div><p>${v.t}</p></div>`).join('')}`;
+}
+
+/* ─────────── 商城 ─────────── */
+let cart=[]; /* [{id,qty}] */
+function productCard(p){
+  return `<div class="card-box product">
+    <div class="pimg" style="background:${p.bg}"><span class="pemoji">${p.emoji}</span><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="pbody"><h3>${p.name}</h3><div class="pdesc">${p.desc}</div>
+    <div class="prow"><span class="price">¥${p.price}</span>
+    <button class="btn btn-primary" onclick="event.stopPropagation();addCart(${p.id})">加入购物袋</button></div></div></div>`;
+}
+function cartQty(){return cart.reduce((s,i)=>s+i.qty,0)}
+function cartTotal(){return cart.reduce((s,i)=>s+PRODUCTS.find(p=>p.id===i.id).price*i.qty,0)}
+function updateCartBadge(){const c=document.getElementById('cartCount');const n=cartQty();
+  c.style.display=n>0?'flex':'none';c.textContent=n;}
+function addCart(pid){const it=cart.find(i=>i.id===pid);
+  if(it)it.qty++;else cart.push({id:pid,qty:1});
+  updateCartBadge();if(curView==='cart')renderCart();
+  toast('已加入购物袋,点右上角 🛍️ 查看');}
+function changeQty(pid,d){const it=cart.find(i=>i.id===pid);if(!it)return;
+  it.qty+=d;if(it.qty<=0)cart=cart.filter(i=>i.id!==pid);
+  updateCartBadge();renderCart();}
+function renderCart(){
+  const box=document.getElementById('cartBox');
+  if(cart.length===0){
+    box.innerHTML=`<div class="card-box cart-empty">🛍️<p>购物袋还是空的</p><button class="btn btn-primary" onclick="go('shop')">去好物间逛逛 →</button></div>`;return;}
+  box.innerHTML=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);
+    return `<div class="card-box cart-row">
+      <div class="cthumb" style="background:${p.bg}"><span>${p.emoji}</span><img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'"></div>
+      <div class="cinfo"><h3>${p.name}</h3><div class="cdesc">${p.desc}</div><div class="cprice">¥${p.price}</div></div>
+      <div class="qty"><button onclick="changeQty(${p.id},-1)" aria-label="减少一件">−</button><b>${i.qty}</b><button onclick="changeQty(${p.id},1)" aria-label="增加一件">＋</button></div>
+    </div>`;}).join('')+
+    `<div class="card-box cart-foot">
+       <span>共 ${cartQty()} 件 · 合计 <b class="ctotal">¥${cartTotal()}</b></span>
+       <button class="btn btn-primary" onclick="checkout()">去结算</button>
+     </div>`;
+}
+function checkout(){
+  openPay('确认订单',`共 ${cartQty()} 件商品 · 演示结算`,()=>{
+    cart=[];updateCartBadge();renderCart();
+  },cartTotal().toFixed(2));
+}
+
+/* ─────────── 提示 & 初始化 ─────────── */
+let toastTimer;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400);}
+document.getElementById('filterRow').innerHTML=["全部","感情","事业","财运","学业","自我成长"]
+  .map(f=>`<button class="chip${f==='全部'?' active':''}" onclick="setFilter('${f}')">${f}</button>`).join('');
+renderReaders();
+document.getElementById('homeReaders').innerHTML=READERS.slice(0,3).map(readerCard).join('');
+document.getElementById('homeShop').innerHTML=PRODUCTS.slice(0,3).map(productCard).join('');
+document.getElementById('shopGrid').innerHTML=PRODUCTS.map(productCard).join('');
+</script>
+</body>
+</html>

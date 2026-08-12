@@ -1,0 +1,66 @@
+# 推送到 main 分支 → 自动同步 site/ 到阿里云 OSS
+#
+# 需要在 GitHub 仓库 Settings → Secrets and variables → Actions 里配好:
+#   OSS_ACCESS_KEY_ID      RAM 子账号的 AccessKey ID
+#   OSS_ACCESS_KEY_SECRET  RAM 子账号的 AccessKey Secret
+#   OSS_ENDPOINT           如 oss-cn-hangzhou.aliyuncs.com
+#   OSS_BUCKET             Bucket 名(不带 oss:// 前缀)
+#
+# ⚠️ 务必用 RAM 子账号,别用主账号 AccessKey。子账号权限收窄到只能读写这一个 Bucket。
+
+name: Deploy to Aliyun OSS
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/deploy-oss.yml']
+  workflow_dispatch:        # 允许在 Actions 页面手动触发
+
+concurrency:
+  group: deploy-oss
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # ── 上传前自检:站点里不能有外链资源 ──
+      # 有外链的话大陆用户会白图,这里直接拦下来,不让它上线
+      - name: 检查无外链资源
+        run: |
+          if grep -qE 'https://(fonts\.(googleapis|gstatic)|images\.unsplash|commons\.wikimedia)\.com' site/index.html; then
+            echo "::error::site/index.html 含有外链资源,大陆访问会加载失败"
+            grep -oE 'https://[^"'"'"']+' site/index.html | sort -u
+            exit 1
+          fi
+          test -f site/assets/fonts/fonts.css || { echo "::error::缺少 fonts.css"; exit 1; }
+          echo "✓ 自检通过($(find site -type f | wc -l) 个文件, $(du -sh site | cut -f1))"
+
+      - name: 安装 ossutil
+        run: |
+          curl -fsSL https://gosspublic.alicdn.com/ossutil/1.7.19/ossutil64 -o /usr/local/bin/ossutil
+          chmod +x /usr/local/bin/ossutil
+          ossutil --version
+
+      - name: 配置 ossutil
+        env:
+          ID:       ${{ secrets.OSS_ACCESS_KEY_ID }}
+          SECRET:   ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+          ENDPOINT: ${{ secrets.OSS_ENDPOINT }}
+        run: ossutil config -e "$ENDPOINT" -i "$ID" -k "$SECRET" -L CH
+
+      # 静态资源先传:长缓存。先传资源再传入口页,避免新页面引用到还没上传的资源
+      - name: 同步 assets(长缓存)
+        run: |
+          ossutil cp -r -u --force site/assets/ "oss://${{ secrets.OSS_BUCKET }}/assets/" \
+            --meta "Cache-Control:public, max-age=2592000"
+
+      - name: 同步 index.html(不缓存)
+        run: |
+          ossutil cp -f site/index.html "oss://${{ secrets.OSS_BUCKET }}/index.html" \
+            --meta "Cache-Control:no-cache, must-revalidate#Content-Type:text/html; charset=utf-8"
+
+      - name: 完成
+        run: echo "✅ 已部署到 oss://${{ secrets.OSS_BUCKET }}"

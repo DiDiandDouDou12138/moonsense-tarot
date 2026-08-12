@@ -1,0 +1,53 @@
+# 推送到 main 分支 → 自动发布到 GitHub Pages(免费的海外/备用预览链接)
+#
+# 启用方式:仓库 Settings → Pages → Source 选 "GitHub Actions"
+# 地址会是 https://<用户名>.github.io/<仓库名>/
+#
+# ⚠️ github.io 在中国大陆访问不稳定,这个链接只作海外分享和备用。
+#    国内主力仍然是阿里云(见 deploy-oss.yml)。
+#
+# 注意:index.html 里所有资源路径都是相对路径(assets/...),
+#      所以放在子路径 /<仓库名>/ 下也能正常工作,不需要改 base 路径。
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/deploy-pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查无外链资源
+        run: |
+          if grep -qE 'https://(fonts\.(googleapis|gstatic)|images\.unsplash|commons\.wikimedia)\.com' site/index.html; then
+            echo "::error::site/index.html 含有外链资源"
+            exit 1
+          fi
+          echo "✓ 自检通过"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
