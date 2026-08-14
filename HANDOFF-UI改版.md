@@ -180,19 +180,15 @@ performance.getEntriesByType('resource').filter(r => !r.name.includes('localhost
 
 ---
 
-## 7. 部署与线上信息
+## 7. 部署
 
-| 项 | 值 |
-|---|---|
-| 线上地址 | https://moonsense.mimoris.cn |
-| 备用地址 | https://didianddoudou12138.github.io/moonsense-tarot/ （`github.io` 大陆访问不稳，仅海外分享） |
-| 仓库 | `DiDiandDouDou12138/moonsense-tarot` |
-| 部署 | 推 `main` 自动触发；手动触发 `gh workflow run deploy-oss.yml` |
-| 承载 | 阿里云 OSS，Bucket `moonsense-web` / `cn-hangzhou` |
+线上地址：https://moonsense.mimoris.cn
 
-部署细节和运维事项见 `deploy/部署说明.md`。
+**推 `main` 分支自动部署**，约 30 秒生效；手动触发 `gh workflow run deploy-oss.yml`。
+流水线定义见 `.github/workflows/`。
 
-> **唯一的定期事项**：SSL 证书是阿里云免费证书，**3 个月到期且不自动续**，过期后全站变「不安全」警告。
+> 存储桶、域名、部署凭据等运维细节记在本地文档 `deploy/部署说明.md`（不纳入版本控制），
+> 以及本机的项目记忆里。本仓库是公开的，这类信息不写进来。
 
 ---
 

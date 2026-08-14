@@ -1,89 +1,77 @@
 # 慕月 MOONSENSE
 
-塔罗师聚合平台的概念演示（作品集 Demo）。零依赖、零构建、纯静态。
+塔罗师聚合平台的概念演示。原生 HTML/CSS/JS，零依赖、零构建、纯静态。
 
-## 线上环境
+**在线预览 → https://moonsense.mimoris.cn**
 
-| | 地址 | 用途 |
-|---|---|---|
-| **主站** | https://moonsense.mimoris.cn | 阿里云 OSS，国内主力 |
-| 备用 | https://didianddoudou12138.github.io/moonsense-tarot/ | GitHub Pages，海外分享用；`github.io` 在大陆访问不稳定 |
+> **这是一个概念演示（Demo）。** 页面中所有塔罗师、评价、商品、价格与支付流程均为虚构，
+> 无后端、无真实支付、无真实用户。产品定位为情绪陪伴与自我探索工具，不构成任何决策建议。
 
-**阿里云配置**
+---
 
-- Bucket `moonsense-web` / 华东1（杭州）`cn-hangzhou` / 公共读 / 已开静态网站托管
-- 域名 `moonsense.mimoris.cn` 已备案，CNAME 由 OSS 自动创建
-- 部署身份：RAM 子账号 `github-actions-moonsense`，权限策略 `MoonsenseOssDeploy`（只能读写 `moonsense-web` 这一个 Bucket）
+## 这是什么
 
-> ⚠️ **SSL 证书是阿里云免费证书，有效期仅 3 个月，到期需手动更换。**
-> 换发地址：https://yundun.console.aliyun.com/?p=cas
-> 换好后到 OSS 域名管理重新绑定：https://oss.console.aliyun.com/bucket/oss-cn-hangzhou/moonsense-web/configuration/domain
+用「每日免费抽牌」做流量入口，向两条路径分流：**真人塔罗师预约** 与 **塔罗师亲选周边电商**。
 
-## 怎么更新内容
+市面上已有不少免费 AI 抽牌功能，但大多只把它当引流工具、不做变现。所以本项目**不在抽牌体验上做文章**——抽牌只是获客钩子，真正想验证的是「真人塔罗师的信任关系」与「基于个人 IP 的周边电商」这两件事能否串成一条完整链路。
 
-改 `site/index.html`（改文案只动 `<script>` 顶部的数据数组，见 `HANDOFF.md`），然后：
+## 功能
 
-```bash
-git add -A && git commit -m "更新文案" && git push
-```
-
-推上去就自动部署到阿里云，一般 30 秒内生效（`index.html` 设了不缓存）。GitHub Pages 同时也会更新。
-
-> **这是一个概念演示。** 页面中所有塔罗师、评价、商品、价格与支付流程均为虚构，
-> 产品定位为情绪陪伴与自我探索工具，不构成任何决策建议。
-
-## 仓库结构
-
-| 路径 | 说明 |
+| 模块 | 内容 |
 |---|---|
-| `site/` | **实际部署的目录**，资源已全部本地化，零外链 |
-| `muyue-tarot-demo.html` | 原始单文件版本（外链资源），保留供对照 |
-| `HANDOFF.md` | 项目交接文档 —— 产品定位、已定决策、待办、**合规红线** |
-| `HANDOFF-UI改版.md` | 改 UI 需要知道的：设计系统、硬约束、验收清单 |
-| `HANDOFF-UI重新设计.md` | **UI 重新设计任务的交接** —— 自由度边界、灵感图怎么拿、验收与合并流程 |
-| `deploy/` | Nginx 配置、手动部署脚本、部署说明 |
-| `.github/workflows/` | 自动部署到阿里云 OSS / GitHub Pages |
+| **每日一牌** | 洗牌动画 → 翻牌 → 感情 / 事业 / 学业 / 健康四维解读，含正逆位双套文案 |
+| **星座运势** | 12 星座，综合运势、感情、事业学业、运势星级、幸运色与开运小事 |
+| **塔罗师** | 按主题筛选的列表、个人主页（评分 / 评价 / 价格 / 预约）、认证分级标识 |
+| **好物间** | 商品列表，每件都绑定一位塔罗师的推荐理由 |
+| **购物袋** | 加购合并、数量增减、实时合计、结算与空状态 |
+| **全局导航** | 以页面历史栈实现的「← 返回」，桌面与移动端双适配（窄至 375px） |
 
-## 本地预览
+共 6 个视图、12 张大阿卡纳、12 星座、6 位塔罗师、6 件商品。
+
+## 实现要点
+
+- **零依赖、零构建** —— 无框架、无打包、无 npm，浏览器直接运行
+- **随机模型** —— `crypto.getRandomValues` 密码学级随机源，配合**拒绝采样**消除取模偏差、**Fisher-Yates** 洗牌；整副抽完才重洗，连抽不出重复牌；正逆位独立 50/50 判定
+- **零外部请求** —— 字体与图片全部本地化。`fonts.googleapis.com`、`commons.wikimedia.org` 在中国大陆无法访问，不本地化会导致标题字体退化、牌面图全部降级为占位符。字体按 `unicode-range` 切片，浏览器仍只按需加载所需分片
+- **健壮性** —— 所有图片配 `onerror` 回退，降级为渐变底 + emoji，断图不破版
+- **自动化部署** —— GitHub Actions 推送即部署至对象存储；流水线内置外链自检，检测到外部资源引用即中止部署
+
+## 本地运行
 
 ```bash
 python3 -m http.server 8777 --directory site
 ```
 
-然后打开 http://localhost:8777 。
+打开 http://localhost:8777
 
-必须用 HTTP 起服务，不能直接双击 `site/index.html` —— `file://` 协议下浏览器会因 CORS 拒绝加载本地字体。
+> 必须用 HTTP 起服务，**不能直接双击 `site/index.html`** —— `file://` 协议下浏览器会因 CORS 拒绝加载本地字体，标题会退回系统宋体。
 
-## 部署
+## 目录结构
 
-推送到 `main` 分支即自动部署，两条流水线各自独立：
+```
+site/                   部署产物
+├── index.html          单文件应用
+└── assets/
+    ├── fonts/          自托管字体（含 OFL 许可证）
+    └── img/            牌面图与商品图
+muyue-tarot-demo.html   资源本地化之前的原始单文件，留作对照
+HANDOFF.md              项目交接文档：产品定位、关键决策、待办、内容合规红线
+```
 
-- **阿里云 OSS**（国内主力）—— `.github/workflows/deploy-oss.yml`，需配 4 个 Secret，见文件头注释
-- **GitHub Pages**（海外/备用）—— `.github/workflows/deploy-pages.yml`，仓库 Settings → Pages → Source 选 "GitHub Actions" 即可
-
-两条流水线上传前都会自检 `site/index.html` 有没有外链资源，有就中止部署。
-
-手动部署（ECS + Nginx）见 [`deploy/部署说明.md`](deploy/部署说明.md)。
-
-## 关于资源本地化
-
-`site/index.html` 相比原始单文件只改了 **19 行，全是资源路径**，零逻辑、零样式改动：
-
-| 资源 | 原来 | 现在 |
-|---|---|---|
-| 字体 | `fonts.googleapis.com` | `assets/fonts/`（106 个 woff2 切片） |
-| 牌面图 | `commons.wikimedia.org` | `assets/img/cards/` |
-| 商品图 | `images.unsplash.com` | `assets/img/products/` |
-
-前两个域名在中国大陆无法直接访问，不本地化的话国内用户会看到标题字体退回宋体、12 张牌面图全部降级成 emoji 占位。
-
-目录整体 9.1 MB，但单次访问只下载其中一小部分：字体按 `unicode-range` 切片，浏览器只取用到的那几片。
+改文案只需改 `site/index.html` 中 `<script>` 顶部的数据数组；改样式优先改 `:root` 里的 CSS 变量。详见 `HANDOFF.md`。
 
 ## 素材许可
 
-- **牌面图** — Rider–Waite–Smith 塔罗 1909 年原版扫描件，**公有领域**，via Wikimedia Commons。
-  不要替换成 Universal Waite、Radiant Rider-Waite 等现代重绘版，那些仍在版权保护期内。
-- **商品图** — Unsplash 免费许可
-- **字体** — Noto Serif SC / Nunito，SIL Open Font License 1.1，许可证全文见 `site/assets/fonts/`
+- **牌面图** —— Rider–Waite–Smith 塔罗 1909 年原版扫描件，**公有领域**，via Wikimedia Commons。
+  未使用 Universal Waite、Radiant Rider-Waite 等现代重绘版本，那些仍在版权保护期内。
+- **商品图** —— Unsplash 免费许可
+- **字体** —— Noto Serif SC / Nunito，SIL Open Font License 1.1，许可证全文见 `site/assets/fonts/`
 
-修改内容前请先读 `HANDOFF.md` 第 6 节的内容与合规红线。
+## 内容边界
+
+项目在设计阶段即定下明确的内容规范，修改文案前请阅读 `HANDOFF.md` 第 6 节：
+
+- 不出现改命、驱邪、开光、化解厄运一类词汇与暗示
+- 不使用恐吓式话术制造焦虑来推动付费；逆位解读一律写成提醒式而非凶兆式
+- 不做健康、医疗、投资类的具体建议
+- 页脚的免责声明与图片来源声明请保留
